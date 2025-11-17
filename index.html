@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LunaMD</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="lunamd-content">
+    <div class="lunamd-loading">Initializing LunaMD...</div>
+  </div>
+
+  <!-- Load LunaMD Core -->
+  <script src="/LunaMD/bin/route-manifest.js"></script>
+  <script src="/LunaMD/bin/markdown-parser.js"></script>
+  <script src="/LunaMD/bin/markdown-engine.js"></script>
+  <script src="/LunaMD/bin/code-executor.js"></script>
+  <script src="/LunaMD/bin/router.js"></script>
+
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('LunaMD: Service Worker registered successfully:', registration.scope);
+          })
+          .catch(error => {
+            console.error('LunaMD: Service Worker registration failed:', error);
+          });
+      });
+    } else {
+      console.warn('LunaMD: Service Workers are not supported in this browser.');
+    }
+  </script>
+</body>
+</html>
